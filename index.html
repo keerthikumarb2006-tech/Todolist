@@ -4,100 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOCUMENT</title>
+
     <style>
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background:white;
-            display:flex;
-            background : url('https://tse1.mm.bing.net/th/id/OIP.18lKMbhouuShVRAFdgHpGgHaEK?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3')/center cover no-repeat;
+            background: url('https://tse1.mm.bing.net/th/id/OIP.18lKMbhouuShVRAFdgHpGgHaEK?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3')
+                        center/cover no-repeat;
+            display: flex;
             justify-content: center;
             align-items: center;
-            margin :0;
-
+            margin: 0;
+            height: 100vh;
         }
-        
 
-        .container{
-            background:white;
-            padding:30px;
-            width:1000px;
-            max-width: 400px;
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
             border-radius: 9px;
             box-shadow: 0px 4px 10px rgb(15, 12, 12);
         }
 
-        h1{
-            text-align:center;
-        
+        h2 {
+            text-align: center;
             margin-bottom: 20px;
-            color:black;
-
+            color: black;
         }
 
-        input{
-            width:70%;
-            display:flex;
-            padding:10px;
-            gap:10px;
-            margin-bottom: 20px;;
-            border:1px solid red;
-            border-radius: 16px;;
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid red;
+            border-radius: 16px;
+            margin-bottom: 20px;
         }
 
-        button{
-            padding:10px 15px;
+        button {
+            padding: 10px 15px;
             background: green;
-            color:white;
-            border:none;
+            color: white;
+            border: none;
             border-radius: 5px;
-            cursor:pointer;
+            cursor: pointer;
             font-weight: bold;
         }
 
-        button:hover{
-            background:black;
-
+        button:hover {
+            background: black;
         }
 
-        ul{
+        ul {
             margin-top: 20px;
-            padding:10px;
+            padding: 0;
         }
 
-        li{
+        li {
             list-style: none;
             background: white;
-            justify-content: center;
-            padding:10px;
+            padding: 10px;
             margin-top: 8px;
             border-radius: 5px;
             font-size: 17px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
         }
     </style>
 </head>
-<body>
-    <div class="container"></div>
-    
-        <h2>TO DO LIST</h2>
-        <div class="input"></div>
-        <input id="Task" placeholder="Enter task">
-    </div>
-    
-    
-    <button onclick="AddTask()">Add</button>
-    <ul id="list"></ul>
-    <script>
-        function AddTask(){
-            let text=document.getElementById("Task").value;
-            if (text=="")return;
-            document.createElement("li");
-            let li =document.getElementById("li");
-            let ul=document.getElementById("list")
-            li.innerHTML=text;
-            document.getElementById("list").appendChild(list);
-            document.getElementById("Task").value="";
 
+<body>
+
+    <div class="container">
+        <h2>TO DO LIST</h2>
+
+        <input id="Task" placeholder="Enter task">
+        <button onclick="AddTask()">Add</button>
+
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        function AddTask() {
+            let text = document.getElementById("Task").value;
+
+            if (text === "") return;
+
+            let ul = document.getElementById("list");
+            let li = document.createElement("li");
+            li.textContent = text;
+
+            ul.appendChild(li);
+
+            document.getElementById("Task").value = "";
         }
     </script>
+
 </body>
 </html>
